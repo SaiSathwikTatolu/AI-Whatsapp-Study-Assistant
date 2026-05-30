@@ -64,7 +64,7 @@ User Message → Twilio Webhook → Message Processing → AI Query Routing → 
 
 ## Workflow
 
-![Workflow Architecture](workflow.architecture.png)
+![Workflow Architecture](workflow-architecture.png)
 
 
 
