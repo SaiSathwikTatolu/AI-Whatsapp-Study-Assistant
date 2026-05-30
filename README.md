@@ -67,10 +67,6 @@ User Message → Twilio Webhook → Message Processing → AI Query Routing → 
 ![Workflow Architecture](workflow.architecture.png)
 
 
-## Demo
-
-![Watch Demo](AI-Whatsapp-study-assistant-demo.mp4)
-
 
 ## Major Challenges Solved
 
