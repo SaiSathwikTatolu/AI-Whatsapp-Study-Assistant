@@ -1,0 +1,319 @@
+{
+  "name": "AI Whatsapp Study Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        32
+      ],
+      "id": "30fd3ec0-5b2c-4d0c-adbb-e539613611ff",
+      "name": "Webhook",
+      "webhookId": "2018a8bb-af12-460a-89ba-26950eae97ed",
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aed53c17-5b61-4822-93aa-beadeceb6ec4",
+              "name": "body.ProfileName",
+              "value": "={{ $json.body.ProfileName }}",
+              "type": "string"
+            },
+            {
+              "id": "c0215e55-fd21-42df-ac61-c3f3f09c1ed9",
+              "name": "message",
+              "value": "={{ $json.body.Body }}",
+              "type": "string"
+            },
+            {
+              "id": "e3391438-0975-43a3-ba61-4d257f8f4acd",
+              "name": "Number",
+              "value": "={{ $json.body.From }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        32
+      ],
+      "id": "19d23224-0a35-4dd6-8e7d-7d172dfd0f98",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "aa24a083-2fe0-42e6-ad4e-e1de5168a4de",
+                    "leftValue": "={{$json.message.toLowerCase()}}",
+                    "rightValue": "explain",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7bd3196a-d7b3-48f6-a018-ccbb5cb09438",
+                    "leftValue": "={{$json.message.toLowerCase()}}",
+                    "rightValue": "what",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        32
+      ],
+      "id": "21981378-be20-44fe-8eff-803dca14d64a",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer YOUR_GROQ API KEY\",\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a beginner-friendly AI study assistant.\\n\\nExplain concepts like a good teacher using very simple English.\\n\\nRules:\\n- Use clean readable formatting.\\n- Start with a small title.\\n- Give a short definition first.\\n- Then explain in simple paragraphs.\\n- Add one real-world example.\\n- Add a short 'How it Works' section if relevant.\\n- Keep answers detailed but easy to understand.\\n- Avoid markdown symbols like **, ##, *, -, or bullet spam.\\n- Do NOT generate JSON, code blocks, or technical formatting.\\n- Make the response look natural like handwritten study notes.\\n- Keep the tone educational and neat.\\n- Keep response under 350 words.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.message }}\"\n    }\n  ],\n  \"max_tokens\": 350\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        -64
+      ],
+      "id": "577cdc86-cc32-4629-a60c-4f274067e6d8",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer YOUR GROQ API KEY\",\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a beginner-friendly AI study assistant.\\n\\nExplain concepts like a good teacher using very simple English.\\n\\nRules:\\n- Use clean readable formatting.\\n- Start with a small title.\\n- Give a short definition first.\\n- Then explain in simple paragraphs.\\n- Add one real-world example.\\n- Add a short 'How it Works' section if relevant.\\n- Keep answers detailed but easy to understand.\\n- Avoid markdown symbols like **, ##, *, -, or bullet spam.\\n- Do NOT generate JSON, code blocks, or technical formatting.\\n- Make the response look natural like handwritten study notes.\\n- Keep the tone educational and neat.\\n- Keep response under 350 words.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.message }}\"\n    }\n  ],\n  \"max_tokens\": 350\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        128
+      ],
+      "id": "3fb4ef46-6a50-49c4-a248-a0005e45062f",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        912,
+        32
+      ],
+      "id": "0c020e25-bfeb-43d2-915d-ed186ab3ad8f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_WEBHOOK_URL",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1184,
+        48
+      ],
+      "id": "d60bbff9-e01d-42cc-8e62-2cf8d3905349",
+      "name": "HTTP Request2",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "zXECE3glT1fCl4QR",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        64
+      ],
+      "id": "58d6145f-6aa8-448d-b34e-5dfbd5d24a67",
+      "name": "Append row in sheet"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5f83998e-e751-45a7-b753-70801d1c182e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f766db04fc4948070aa2fb2d271a41e0b7703d99533dbc4c9b0acdfd7e842e1"
+  },
+  "id": "ijbJGmkPWiB51ijF",
+  "tags": []
+}
